@@ -1,0 +1,39 @@
+import json
+
+import pika
+from faker import Faker
+
+from models import Contact
+
+
+fake = Faker()
+
+
+connection = pika.BlockingConnection(pika.ConnectionParameters(host="localhost"))
+channel = connection.channel()
+
+channel.queue_declare(queue="email_queue")
+
+
+for _ in range(10):
+    contact = Contact(
+        fullname=fake.name(),
+        email=fake.email()
+    ).save()
+
+    message = {
+        "contact_id": str(contact.id)
+    }
+
+    channel.basic_publish(
+        exchange="",
+        routing_key="email_queue",
+        body=json.dumps(message)
+    )
+
+    print(f"Created contact and sent to queue: {contact.fullname} | {contact.email}")
+
+
+connection.close()
+
+print("Producer finished.")

@@ -1,0 +1,14 @@
+[
+  {
+    "fullname": "Albert Einstein",
+    "born_date": "March 14, 1879",
+    "born_location": "in Ulm, Germany",
+    "description": "Albert Einstein was a theoretical physicist."
+  },
+  {
+    "fullname": "Steve Martin",
+    "born_date": "August 14, 1945",
+    "born_location": "in Waco, Texas, The United States",
+    "description": "Steve Martin is an American actor, comedian, writer, producer, and musician."
+  }
+]
